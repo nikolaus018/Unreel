@@ -1054,7 +1054,7 @@ struct MiniPlayer: View {
                     .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(app.watch?.title.isEmpty == false ? app.watch!.title : v.title)
+                    Text(app.watch.map { $0.title.isEmpty ? v.title : $0.title } ?? v.title)
                         .font(.subheadline.weight(.semibold)).lineLimit(1)
                     if placement != .inline, let c = app.watch?.channel?.name ?? v.channelName {
                         Text(c).font(.caption).foregroundStyle(.secondary).lineLimit(1)

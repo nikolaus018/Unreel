@@ -78,7 +78,9 @@ final class Orientation {
             }
             if let target {
                 scene.requestGeometryUpdate(.iOS(interfaceOrientations: target)) { error in
+                    #if DEBUG
                     print("Orientation request failed: \(error)")
+                    #endif
                 }
             }
         }

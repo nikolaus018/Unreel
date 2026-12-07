@@ -141,8 +141,12 @@ enum FilterParser {
         var best: Range<String.Index>?
         for sep in separators {
             if let r = line.range(of: sep, range: first..<line.endIndex) {
-                if best == nil || r.lowerBound < best!.lowerBound
-                    || (r.lowerBound == best!.lowerBound && sep.count > line[best!].count) {
+                if let current = best {
+                    if r.lowerBound < current.lowerBound
+                        || (r.lowerBound == current.lowerBound && sep.count > line[current].count) {
+                        best = r
+                    }
+                } else {
                     best = r
                 }
             }
